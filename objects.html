@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objects</title>
+</head>
+<body>
+    <p>NUMBERGAME</p>
+<button onclick="
+    Playgame('Five');
+">FIVE</button>
+<button onclick="
+    Playgame('Ten');
+">TEN</button>
+<button onclick="
+    Playgame('Fifty');
+">FIFTY</button>
+<button onclick="
+    Score.wins=0;
+    Score.losses=0;
+    Score.draw=0;
+localStorage.removeItem('Score');
+">RESET SCORE</button>
+      
+    <script>
+        let Score = JSON.parse(localStorage.getItem('Score'))|| {
+                wins:0,
+                losses:0,
+                Draw:0
+
+        };
+
+        /* if(!Score){
+            Score={
+                wins:0,
+                losses:0,
+                Draw:0
+            };
+          }*/
+
+        function Playgame(Playermove){
+            const Systemmove = Pickrandomnumber();
+
+            let result='';
+
+            if (Playermove === 'Fifty'){
+              if (Systemmove === 'Five'){
+                    result='you win';
+                }else if(Systemmove === 'Ten'){
+                    result='you losses';
+                }else if(Systemmove === 'Fifty'){
+                    result='draw';
+                }
+            }else if (Playermove === 'Ten'){
+            if (Systemmove === 'Five'){
+                result='you win';
+                }else if(Systemmove === 'Ten'){
+                    result='draw';
+                }else if(Systemmove === 'Fifty'){
+                    result='you losses';
+                }
+            }else if(Playermove === 'Five'){
+                if (Systemmove === 'Five'){
+                result='draw';
+                }else if(Systemmove === 'Ten'){
+                    result='you losses';
+                }else if(Systemmove === 'Fifty'){
+                    result='you win';
+                }
+            }
+            if(result === 'you win.'){
+                Score.wins++;
+            }else if(result === 'you losses.'){
+                Score.losses++;
+            }else if(result === 'draw.'){
+                Score.draw++;
+            }
+
+            localStorage.setItem('Score', JSON.stringify(Score));
+
+        alert(`you picked ${Playermove}.computer picked ${Systemmove}.${result}
+wins: ${Score.wins}, losses: ${Score.losses}, draw: ${Score.draw}`);
+        }
+          function Pickrandomnumber() {
+            const RandomNumber = Math.random();
+
+                let Systemmove =''
+
+            if(RandomNumber>=0 && RandomNumber< 1/3){
+                Systemmove= 'Five';
+            }else if(RandomNumber >=1/3 && RandomNumber < 2/3){
+                Systemmove= 'Ten';    
+            }else if(RandomNumber >=2/3 && RandomNumber < 1){
+                Systemmove= 'Fifty';
+            }
+            return Systemmove ;
+        }
+</script>
+</body>
+    
+</body>
+</html>
